@@ -27,13 +27,13 @@ const AnimatedGrid = ({ className = '' }: AnimatedGridProps) => {
   const offsetY = (mousePosition.y - 0.5) * 30;
 
   return (
-    <div 
+    <div
       ref={containerRef}
       className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}
     >
       {/* Gradient overlay for depth */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background z-10" />
-      
+
       {/* Radial glow following cursor */}
       <motion.div
         className="absolute w-[600px] h-[600px] rounded-full z-5"
@@ -79,7 +79,7 @@ const AnimatedGrid = ({ className = '' }: AnimatedGridProps) => {
                 y1="0"
                 x2="80"
                 y2="80"
-                stroke="hsl(180 100% 50% / 0.04)"
+                stroke="hsl(180 100% 50% / 0.15)"
                 strokeWidth="1"
               />
               {/* Horizontal line */}
@@ -88,22 +88,22 @@ const AnimatedGrid = ({ className = '' }: AnimatedGridProps) => {
                 y1="80"
                 x2="80"
                 y2="80"
-                stroke="hsl(180 100% 50% / 0.04)"
+                stroke="hsl(180 100% 50% / 0.15)"
                 strokeWidth="1"
               />
             </pattern>
-            
-            {/* Gradient mask for fading edges */}
-            <radialGradient id="grid-fade" cx="50%" cy="50%" r="70%">
+
+            {/* Gradient mask for fading edges - increased size for better visibility */}
+            <radialGradient id="grid-fade" cx="50%" cy="50%" r="150%">
               <stop offset="0%" stopColor="white" stopOpacity="1" />
               <stop offset="100%" stopColor="white" stopOpacity="0" />
             </radialGradient>
-            
+
             <mask id="grid-mask">
               <rect width="100%" height="100%" fill="url(#grid-fade)" />
             </mask>
           </defs>
-          
+
           <rect
             width="100%"
             height="100%"
@@ -136,7 +136,7 @@ const AnimatedGrid = ({ className = '' }: AnimatedGridProps) => {
       </motion.div>
 
       {/* Subtle vignette */}
-      <div 
+      <div
         className="absolute inset-0 z-20"
         style={{
           background: 'radial-gradient(ellipse at center, transparent 0%, hsl(240 10% 4% / 0.4) 100%)',
